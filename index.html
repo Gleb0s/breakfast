@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доброе утро 🤍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="blob-bottom"></div>
+
+<header>
+    <div class="header-eyebrow">Завтрак от Глеба</div>
+    <h1>Доброе утро ☀️</h1>
+    <p>Выбери что приготовить сегодня</p>
+    <div class="divider"></div>
+</header>
+
+<h2 class="section-title" id="food-title">Еда</h2>
+<div class="menu-grid" id="food-grid"></div>
+
+<h2 class="section-title" id="drinks-title">Напитки</h2>
+<div class="menu-grid" id="drinks-grid"></div>
+
+<!-- Плавающая кнопка корзины -->
+<button class="cart-float" id="cart-float" onclick="openCart()">
+    <span>Посмотреть заказ</span>
+    <div class="cart-float-dot" id="cart-count">0</div>
+</button>
+
+<!-- Попап блюда -->
+<div class="dish-overlay" id="dish-overlay" onclick="closeDishPopup()"></div>
+<div class="dish-popup" id="dish-popup">
+    <button class="close-btn" onclick="closeDishPopup()">×</button>
+    <img src="" class="dish-popup-img" id="popup-img" alt="">
+    <div class="dish-popup-body">
+        <h2 class="dish-popup-title" id="popup-title"></h2>
+        <p class="dish-popup-desc" id="popup-desc"></p>
+        <label class="dish-comment-label">Пожелания к блюду</label>
+        <textarea class="dish-comment" id="popup-comment" placeholder="Например: без сахара, хорошо прожарить..."></textarea>
+        <button class="dish-add-btn" id="popup-add-btn" onclick="addFromPopup()">Добавить в заказ</button>
+    </div>
+</div>
+
+<!-- Корзина -->
+<div class="modal-overlay" id="overlay" onclick="closeCart()"></div>
+<div class="cart-modal" id="modal">
+    <div class="cart-handle"></div>
+
+    <div id="cart-content">
+        <h2 class="cart-title">Твой заказ</h2>
+        <p class="cart-subtitle" id="cart-subtitle">Глеб уже ждёт</p>
+        <div id="cart-items-list"></div>
+        <div class="cart-divider"></div>
+        <button class="submit-btn" onclick="sendOrder()">Отправить заказ 🤍</button>
+    </div>
+
+    <div id="success-content" class="success-msg">
+        <div class="success-icon">🥐</div>
+        <h2>Принято!</h2>
+        <p>Глеб уже идёт на кухню</p>
+        <button class="submit-btn" onclick="closeCart()">Закрыть меню</button>
+    </div>
+</div>
+    <script src="script.js"></script>
+</body>
+</html>

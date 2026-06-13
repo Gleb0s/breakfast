@@ -1,0 +1,627 @@
+:root {
+    --bg-color: #FDFBF7;
+    --text-main: #4A4036;
+    --text-muted: #8C7A6B;
+    --accent: #D4A373;
+    --accent-dark: #B8845A;
+    --card-bg: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Фон с текстурой зерна */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Montserrat', sans-serif;
+    padding-bottom: 120px;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Зернистая текстура через SVG фильтр */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 1000;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+
+/* Мягкие декоративные пятна на фоне */
+body::after {
+    content: '';
+    position: fixed;
+    top: -20%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(212,163,115,0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: blobMove 12s ease-in-out infinite alternate;
+}
+
+@keyframes blobMove {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-40px, 40px) scale(1.1); }
+}
+
+.blob-bottom {
+    position: fixed;
+    bottom: -20%;
+    left: -20%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(212,163,115,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: blobMove2 15s ease-in-out infinite alternate;
+}
+
+@keyframes blobMove2 {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, -30px) scale(1.15); }
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+}
+
+/* Хедер */
+header {
+    text-align: center;
+    padding: 50px 20px 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.header-eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeDown 0.6s ease forwards 0.2s;
+}
+
+header h1 {
+    font-size: 38px;
+    line-height: 1.1;
+    opacity: 0;
+    animation: fadeDown 0.6s ease forwards 0.4s;
+}
+
+header p {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 8px;
+    opacity: 0;
+    animation: fadeDown 0.6s ease forwards 0.6s;
+}
+
+/* Разделитель */
+.divider {
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+    margin: 20px auto;
+    opacity: 0;
+    animation: fadeIn 0.6s ease forwards 0.8s;
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+    padding: 0 20px;
+    font-size: 26px;
+    margin: 35px 0 18px;
+    color: var(--text-main);
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+}
+
+.section-title.visible {
+    animation: fadeUp 0.5s ease forwards;
+}
+
+/* Сетка меню */
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Карточка */
+.card {
+    background: var(--card-bg);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(74, 64, 54, 0.06);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(212,163,115,0.1);
+}
+
+.card.visible {
+    animation: fadeUp 0.5s ease forwards;
+}
+
+.card:hover {
+    box-shadow: 0 8px 24px rgba(212, 163, 115, 0.18);
+    transform: translateY(-3px);
+}
+
+.card:active {
+    transform: scale(0.97);
+}
+
+.card-img-wrap {
+    position: relative;
+    overflow: hidden;
+}
+
+.card-img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+    display: block;
+}
+
+.card:hover .card-img {
+    transform: scale(1.05);
+}
+
+/* Бейдж "В корзине" */
+.card-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 20px;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.card-badge.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.card-info {
+    padding: 12px 12px 14px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-title {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.35;
+    margin-bottom: 6px;
+    color: var(--text-main);
+}
+
+.card-desc-preview {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-tap-hint {
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    margin-top: auto;
+}
+
+/* Попап блюда */
+.dish-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(74, 64, 54, 0.45);
+    backdrop-filter: blur(4px);
+    z-index: 300;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+.dish-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.dish-popup {
+    position: fixed;
+    bottom: -100%;
+    left: 0; right: 0;
+    background: var(--bg-color);
+    border-radius: 24px 24px 0 0;
+    z-index: 301;
+    transition: bottom 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.dish-popup.active {
+    bottom: 0;
+}
+
+.dish-popup-img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.dish-popup-body {
+    padding: 24px 20px 30px;
+}
+
+.dish-popup-title {
+    font-size: 26px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.dish-popup-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* Поле комментария к блюду */
+.dish-comment-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.dish-comment {
+    width: 100%;
+    height: 70px;
+    background: var(--card-bg);
+    border: 1px solid rgba(212, 163, 115, 0.25);
+    border-radius: 12px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text-main);
+    margin-bottom: 20px;
+    resize: none;
+    transition: border-color 0.2s;
+}
+
+.dish-comment:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.dish-add-btn {
+    width: 100%;
+    background: var(--text-main);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.25s, transform 0.15s;
+    position: relative;
+    overflow: hidden;
+}
+
+.dish-add-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 0; height: 0;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s;
+}
+
+.dish-add-btn:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+.dish-add-btn:active {
+    transform: scale(0.98);
+}
+
+.dish-add-btn.in-cart {
+    background: var(--accent);
+}
+
+/* Закрыть попап */
+.close-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(4px);
+    border: none;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-main);
+    transition: transform 0.2s, background 0.2s;
+    z-index: 10;
+}
+
+.close-btn:active {
+    transform: scale(0.9);
+}
+
+/* Плавающая кнопка корзины */
+.cart-float {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--text-main);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(74, 64, 54, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+    border: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.cart-float.visible {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateX(-50%) translateY(0);
+}
+
+.cart-float-dot {
+    width: 22px;
+    height: 22px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Модалка корзины */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(74, 64, 54, 0.45);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.cart-modal {
+    position: fixed;
+    bottom: -100%;
+    left: 0; right: 0;
+    background: var(--bg-color);
+    border-radius: 24px 24px 0 0;
+    padding: 30px 20px 40px;
+    z-index: 201;
+    transition: bottom 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.cart-modal.active {
+    bottom: 0;
+}
+
+.cart-handle {
+    width: 36px;
+    height: 4px;
+    background: rgba(212,163,115,0.3);
+    border-radius: 2px;
+    margin: 0 auto 24px;
+}
+
+.cart-title {
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+
+.cart-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+/* Позиция в корзине */
+.cart-item {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(212,163,115,0.1);
+    animation: fadeUp 0.3s ease forwards;
+}
+
+.cart-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.cart-item-name {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.cart-item-comment {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-style: italic;
+}
+
+.remove-btn {
+    background: none;
+    border: 1px solid rgba(212,163,115,0.3);
+    color: var(--text-muted);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, color 0.2s;
+    line-height: 1;
+    padding: 0;
+}
+
+.remove-btn:active {
+    background: rgba(212,163,115,0.2);
+}
+
+.cart-divider {
+    height: 1px;
+    background: rgba(212,163,115,0.15);
+    margin: 20px 0;
+}
+
+.submit-btn {
+    width: 100%;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 17px;
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s, transform 0.15s;
+    position: relative;
+    overflow: hidden;
+}
+
+.submit-btn:active {
+    transform: scale(0.98);
+    background: var(--accent-dark);
+}
+
+/* Экран успеха */
+.success-msg {
+    text-align: center;
+    padding: 20px 0;
+    display: none;
+}
+
+.success-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+.success-msg h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.success-msg p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+/* Пустая корзина */
+.empty-cart {
+    text-align: center;
+    padding: 30px 0;
+    color: var(--text-muted);
+    font-size: 14px;
+}
